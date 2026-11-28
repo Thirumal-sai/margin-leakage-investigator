@@ -1,0 +1,456 @@
+{
+  "Chennai": {
+    "warehouse_city": "Chennai",
+    "headline_diagnosis": "The Chennai warehouse is operating at a net loss of -2,674,232.94 INR driven by massive SLA penalties from delayed Standard shipping and high return refunds.",
+    "five_whys": [
+      "Why is the Chennai warehouse showing a true net profit of -2,674,232.94 INR despite a base profit of 22,686,333.99 INR?",
+      "Why are return refunds (12,599,769.10 INR) and SLA penalties (12,760,797.82 INR) nearly equaling the base profit?",
+      "Why are SLA penalties so high across the shipping methods?",
+      "Why does the Standard shipping method accumulate the highest SLA penalties at 7,368,799.79 INR?",
+      "Why does Standard shipping have the highest penalties?",
+      "Why are return refunds so substantial alongside delivery delays?"
+    ],
+    "primary_bottleneck": "Both",
+    "recommended_action": "Audit the packing process to reduce product damages and renegotiate logistics vendor dispatch timelines for Standard shipping routes to Coimbatore and Chennai.",
+    "estimated_quarterly_recovery_inr": 6340141.73,
+    "raw_metrics": {
+      "warehouse_city": "Chennai",
+      "total_items": 28794,
+      "base_profit_inr": 22686333.99,
+      "return_refunds_inr": 12599769.1,
+      "sla_penalties_inr": 12760797.82,
+      "true_net_profit_inr": -2674232.94,
+      "top_return_reasons": {
+        "Changed mind": 274,
+        "Size issue": 254,
+        "Product damaged": 224
+      },
+      "shipping_method_performance": {
+        "Economy/Surface": {
+          "orders": 4158,
+          "avg_days_late": 0.62,
+          "sla_penalty_inr": 1476496.0
+        },
+        "Express": {
+          "orders": 5700,
+          "avg_days_late": 0.59,
+          "sla_penalty_inr": 2480634.86
+        },
+        "Next-Day": {
+          "orders": 4264,
+          "avg_days_late": 0.23,
+          "sla_penalty_inr": 523561.26
+        },
+        "Same-Day": {
+          "orders": 1406,
+          "avg_days_late": 0.77,
+          "sla_penalty_inr": 911305.92
+        },
+        "Standard": {
+          "orders": 13266,
+          "avg_days_late": 0.98,
+          "sla_penalty_inr": 7368799.79
+        }
+      },
+      "worst_delivery_cities_by_loss_inr": {
+        "Coimbatore": 8137575.84,
+        "Chennai": 7344416.94,
+        "Kochi": 5080125.19
+      },
+      "customer_sentiment_counts": {
+        "Positive": 5850,
+        "Neutral": 3193,
+        "Negative": 890
+      }
+    }
+  },
+  "Mumbai": {
+    "warehouse_city": "Mumbai",
+    "headline_diagnosis": "Profit is leaking heavily into negative territory due to massive return refunds from size and damage issues, alongside severe SLA delivery penalties driven primarily by Standard shipping delays.",
+    "five_whys": [
+      "Why is the true net profit negative at -6,145,583.55 INR?",
+      "Because high return refunds of 20,983,701.30 INR and SLA penalties of 18,077,668.96 INR completely erase the base profit.",
+      "Why are return refunds so high?",
+      "Because top return reasons include sizing issues (399 items) and product damage (357 items).",
+      "Why are SLA penalties accumulating so rapidly?",
+      "Because standard shipping averages 0.98 days late and racks up 10,252,451.04 INR in penalties alone."
+    ],
+    "primary_bottleneck": "Both",
+    "recommended_action": "Audit outbound quality control to reduce item damage and sizing complaints, while renegotiating carrier SLAs and dispatch protocols for Standard and Same-Day shipping routes.",
+    "estimated_quarterly_recovery_inr": 9765342.56,
+    "raw_metrics": {
+      "warehouse_city": "Mumbai",
+      "total_items": 42921,
+      "base_profit_inr": 32915786.71,
+      "return_refunds_inr": 20983701.3,
+      "sla_penalties_inr": 18077668.96,
+      "true_net_profit_inr": -6145583.55,
+      "top_return_reasons": {
+        "Size issue": 399,
+        "Product damaged": 357,
+        "Changed mind": 348
+      },
+      "shipping_method_performance": {
+        "Economy/Surface": {
+          "orders": 6267,
+          "avg_days_late": 0.69,
+          "sla_penalty_inr": 2170192.73
+        },
+        "Express": {
+          "orders": 8786,
+          "avg_days_late": 0.61,
+          "sla_penalty_inr": 3657799.58
+        },
+        "Next-Day": {
+          "orders": 6668,
+          "avg_days_late": 0.22,
+          "sla_penalty_inr": 688082.15
+        },
+        "Same-Day": {
+          "orders": 2298,
+          "avg_days_late": 0.8,
+          "sla_penalty_inr": 1309143.46
+        },
+        "Standard": {
+          "orders": 18902,
+          "avg_days_late": 0.98,
+          "sla_penalty_inr": 10252451.04
+        }
+      },
+      "worst_delivery_cities_by_loss_inr": {
+        "Mumbai": 10805249.73,
+        "Nagpur": 9714303.43,
+        "Pune": 7967372.8
+      },
+      "customer_sentiment_counts": {
+        "Positive": 8796,
+        "Neutral": 4589,
+        "Negative": 1348
+      }
+    }
+  },
+  "Delhi-NCR (Gurugram)": {
+    "warehouse_city": "Delhi-NCR (Gurugram)",
+    "headline_diagnosis": "True net profit is deeply negative at -4,869,379.26 INR because heavy logistics SLA penalties and return refunds completely erase the base profit.",
+    "five_whys": [
+      "Why is the true net profit negative?",
+      "Because return refunds of 25,555,923.80 INR and SLA penalties of 25,926,808.70 INR exceed the base profit of 46,613,353.24 INR.",
+      "Why are SLA penalties and return refunds so high?",
+      "Because standard and economy shipping methods are consistently delayed by up to 0.99 days on average, and items are being returned due to size issues, changed minds, and product damage.",
+      "Why are standard shipping deliveries suffering from severe delays and high penalties?",
+      "Because high-volume delivery routes like New Delhi, Noida, and Lucknow are suffering from carrier bottlenecks.",
+      "Why are return rates and carrier delays impacting profitability simultaneously?",
+      "Because operational inefficiencies in packing and carrier dispatch are causing both physical transit delays and damaged goods arriving at customer locations.",
+      "Why is the root cause unaddressed?",
+      "Because there is a lack of carrier accountability and quality control in the Gurugram dispatch center leading to chronic SLA breaches and high product returns."
+    ],
+    "primary_bottleneck": "Both",
+    "recommended_action": "Audit standard shipping carrier performance on major routes like New Delhi and Noida to reduce average delivery delays, and implement stricter pre-dispatch quality checks to lower product damage and size-related returns.",
+    "estimated_quarterly_recovery_inr": 12870658.125,
+    "raw_metrics": {
+      "warehouse_city": "Delhi-NCR (Gurugram)",
+      "total_items": 58700,
+      "base_profit_inr": 46613353.24,
+      "return_refunds_inr": 25555923.8,
+      "sla_penalties_inr": 25926808.7,
+      "true_net_profit_inr": -4869379.26,
+      "top_return_reasons": {
+        "Size issue": 540,
+        "Changed mind": 503,
+        "Product damaged": 489
+      },
+      "shipping_method_performance": {
+        "Economy/Surface": {
+          "orders": 8695,
+          "avg_days_late": 0.67,
+          "sla_penalty_inr": 3397976.95
+        },
+        "Express": {
+          "orders": 11643,
+          "avg_days_late": 0.54,
+          "sla_penalty_inr": 4742485.55
+        },
+        "Next-Day": {
+          "orders": 8921,
+          "avg_days_late": 0.22,
+          "sla_penalty_inr": 1094411.04
+        },
+        "Same-Day": {
+          "orders": 2929,
+          "avg_days_late": 0.83,
+          "sla_penalty_inr": 1755679.06
+        },
+        "Standard": {
+          "orders": 26512,
+          "avg_days_late": 0.99,
+          "sla_penalty_inr": 14936256.08
+        }
+      },
+      "worst_delivery_cities_by_loss_inr": {
+        "New Delhi": 9431531.64,
+        "Noida": 7878972.11,
+        "Lucknow": 7323747.37
+      },
+      "customer_sentiment_counts": {
+        "Positive": 11969,
+        "Neutral": 6415,
+        "Negative": 1784
+      }
+    }
+  },
+  "Ahmedabad": {
+    "warehouse_city": "Ahmedabad",
+    "headline_diagnosis": "The Ahmedabad warehouse is running at a net loss of INR 4,523,016.81 due to excessive return refunds totaling INR 16,403,306.10 and heavy SLA penalties of INR 15,259,375.09.",
+    "five_whys": [
+      "Why is the Ahmedabad warehouse experiencing a true net profit of negative INR 4,523,016.81 despite a base profit of INR 27,139,664.38?",
+      "Why are the return refunds and SLA penalties erasing the base profit?",
+      "Why are SLA penalties so high at INR 15,259,375.09?",
+      "Why are shipping methods like Standard and Express causing massive SLA penalties due to late deliveries?",
+      "Why are orders consistently delayed by an average of up to 0.99 days, heavily concentrated in regional delivery cities like Ahmedabad, Vadodara, and Surat?"
+    ],
+    "primary_bottleneck": "Both",
+    "recommended_action": "Overhaul the packing and quality control processes to reduce product damage returns, and renegotiate carrier SLAs for Standard and Express shipping to mitigate severe late-delivery penalties.",
+    "estimated_quarterly_recovery_inr": 7915820.3,
+    "raw_metrics": {
+      "warehouse_city": "Ahmedabad",
+      "total_items": 34338,
+      "base_profit_inr": 27139664.38,
+      "return_refunds_inr": 16403306.1,
+      "sla_penalties_inr": 15259375.09,
+      "true_net_profit_inr": -4523016.81,
+      "top_return_reasons": {
+        "Size issue": 327,
+        "Changed mind": 310,
+        "Product damaged": 298
+      },
+      "shipping_method_performance": {
+        "Economy/Surface": {
+          "orders": 5224,
+          "avg_days_late": 0.71,
+          "sla_penalty_inr": 2018146.9
+        },
+        "Express": {
+          "orders": 7375,
+          "avg_days_late": 0.57,
+          "sla_penalty_inr": 3042400.6
+        },
+        "Next-Day": {
+          "orders": 4932,
+          "avg_days_late": 0.25,
+          "sla_penalty_inr": 443050.75
+        },
+        "Same-Day": {
+          "orders": 1574,
+          "avg_days_late": 0.84,
+          "sla_penalty_inr": 1041931.38
+        },
+        "Standard": {
+          "orders": 15233,
+          "avg_days_late": 0.99,
+          "sla_penalty_inr": 8713845.44
+        }
+      },
+      "worst_delivery_cities_by_loss_inr": {
+        "Ahmedabad": 8587650.42,
+        "Vadodara": 7508429.71,
+        "Surat": 6859931.08
+      },
+      "customer_sentiment_counts": {
+        "Positive": 7016,
+        "Neutral": 3546,
+        "Negative": 1065
+      }
+    }
+  },
+  "Hyderabad": {
+    "warehouse_city": "Hyderabad",
+    "headline_diagnosis": "Hyderabad warehouse is experiencing a true net loss of -3177588.8 INR primarily driven by massive return refunds of 12574999.5 INR and SLA penalties of 11295947.54 INR.",
+    "five_whys": [
+      "Why is the Hyderabad warehouse running at a true net loss of -3177588.8 INR despite a base profit of 20693358.24 INR? Because return refunds and SLA penalties consume 23870947.04 INR combined.",
+      "Why are return refunds so high at 12574999.5 INR? Because products are facing high return volumes due to reasons such as size issues, changed mind, and product damage.",
+      "Why are SLA penalties so high at 11295947.54 INR? Because standard and other shipping methods are experiencing average late days up to 0.96 days.",
+      "Why are shipping methods missing their delivery windows consistently? Because deliveries to key cities like Warangal, Hyderabad, and Vijayawada are suffering severe operational and logistical lags.",
+      "Why are logistical lags causing massive financial leakage across specific destination cities? Because delivery routes lack optimization and outbound dispatch processes fail to meet strict carrier SLAs."
+    ],
+    "primary_bottleneck": "Both",
+    "recommended_action": "Audit outbound logistics dispatch for Standard and Economy shipping tiers to eliminate delivery delays and reinforce pre-dispatch quality checks to minimize damaged product returns.",
+    "estimated_quarterly_recovery_inr": 5967736.76,
+    "raw_metrics": {
+      "warehouse_city": "Hyderabad",
+      "total_items": 27405,
+      "base_profit_inr": 20693358.24,
+      "return_refunds_inr": 12574999.5,
+      "sla_penalties_inr": 11295947.54,
+      "true_net_profit_inr": -3177588.8,
+      "top_return_reasons": {
+        "Size issue": 267,
+        "Changed mind": 230,
+        "Product damaged": 203
+      },
+      "shipping_method_performance": {
+        "Economy/Surface": {
+          "orders": 4134,
+          "avg_days_late": 0.68,
+          "sla_penalty_inr": 1546230.11
+        },
+        "Express": {
+          "orders": 5392,
+          "avg_days_late": 0.56,
+          "sla_penalty_inr": 1908534.39
+        },
+        "Next-Day": {
+          "orders": 4311,
+          "avg_days_late": 0.23,
+          "sla_penalty_inr": 463376.24
+        },
+        "Same-Day": {
+          "orders": 1174,
+          "avg_days_late": 0.77,
+          "sla_penalty_inr": 583742.5
+        },
+        "Standard": {
+          "orders": 12394,
+          "avg_days_late": 0.96,
+          "sla_penalty_inr": 6794064.31
+        }
+      },
+      "worst_delivery_cities_by_loss_inr": {
+        "Warangal": 7047074.56,
+        "Hyderabad": 6942235.26,
+        "Vijayawada": 5065200.44
+      },
+      "customer_sentiment_counts": {
+        "Positive": 5681,
+        "Neutral": 2937,
+        "Negative": 857
+      }
+    }
+  },
+  "Kolkata": {
+    "warehouse_city": "Kolkata",
+    "headline_diagnosis": "Kolkata warehouse is experiencing a net profit loss of -1,798,437.68 INR driven by severe SLA delivery delays and substantial return refunds.",
+    "five_whys": [
+      "Why is the true net profit negative at -1,798,437.68 INR? Because high return refunds and SLA penalties completely wipe out the base profit.",
+      "Why are return refunds and SLA penalties so high? Because return refunds total 7,768,654.7 INR and SLA penalties total 7,696,642.71 INR.",
+      "Why are SLA penalties accumulating so rapidly? Because standard and other shipping methods are consistently missing delivery deadlines, with Standard alone incurring 4,101,463.63 INR in penalties.",
+      "Why are shipping methods missing deadlines? Because carriers and internal dispatch workflows average up to 1.01 days late on Standard shipments and 0.84 days late on Same-Day shipments.",
+      "Why are dispatch workflows inefficient? Because chronic fulfillment bottlenecks across high-loss destination cities like Kolkata and Howrah delay order processing and handoffs."
+    ],
+    "primary_bottleneck": "Both",
+    "recommended_action": "Audit carrier performance for Standard and Same-Day shipping tiers and implement strict pre-dispatch quality checks to reduce damaged and size-mismatch returns.",
+    "estimated_quarterly_recovery_inr": 3866324.35,
+    "raw_metrics": {
+      "warehouse_city": "Kolkata",
+      "total_items": 17856,
+      "base_profit_inr": 13666859.73,
+      "return_refunds_inr": 7768654.7,
+      "sla_penalties_inr": 7696642.71,
+      "true_net_profit_inr": -1798437.68,
+      "top_return_reasons": {
+        "Size issue": 175,
+        "Product damaged": 162,
+        "Changed mind": 147
+      },
+      "shipping_method_performance": {
+        "Economy/Surface": {
+          "orders": 2828,
+          "avg_days_late": 0.7,
+          "sla_penalty_inr": 1197527.79
+        },
+        "Express": {
+          "orders": 3670,
+          "avg_days_late": 0.56,
+          "sla_penalty_inr": 1246830.06
+        },
+        "Next-Day": {
+          "orders": 2532,
+          "avg_days_late": 0.27,
+          "sla_penalty_inr": 360157.4
+        },
+        "Same-Day": {
+          "orders": 962,
+          "avg_days_late": 0.84,
+          "sla_penalty_inr": 790663.84
+        },
+        "Standard": {
+          "orders": 7864,
+          "avg_days_late": 1.01,
+          "sla_penalty_inr": 4101463.63
+        }
+      },
+      "worst_delivery_cities_by_loss_inr": {
+        "Kolkata": 6105209.93,
+        "Howrah": 5946464.93,
+        "Patna": 3413622.54
+      },
+      "customer_sentiment_counts": {
+        "Positive": 3679,
+        "Neutral": 1851,
+        "Negative": 582
+      }
+    }
+  },
+  "Bengaluru": {
+    "warehouse_city": "Bengaluru",
+    "headline_diagnosis": "Bengaluru warehouse is operating at a true net loss of -2,320,365.04 INR due to massive return refunds and severe SLA penalties driven by delivery delays on Standard shipping and high rates of product damage.",
+    "five_whys": [
+      "Why is the Bengaluru warehouse operating at a net loss of -2,320,365.04 INR?",
+      "Why are return refunds and SLA penalties severely outweighing the base profit?",
+      "Why are SLA penalties accumulating so rapidly across shipping methods?",
+      "Why are standard and express shipments failing to meet delivery timelines?",
+      "Why are regional transit bottlenecks and damaged return rates (161 items) causing massive financial drain?"
+    ],
+    "primary_bottleneck": "Both",
+    "recommended_action": "Audit packaging protocols to reduce product damage returns and renegotiate regional courier SLAs for Standard and Express shipping to prevent severe penalty accumulations.",
+    "estimated_quarterly_recovery_inr": 4025373.0775,
+    "raw_metrics": {
+      "warehouse_city": "Bengaluru",
+      "total_items": 18124,
+      "base_profit_inr": 13781127.27,
+      "return_refunds_inr": 8561307.35,
+      "sla_penalties_inr": 7540184.96,
+      "true_net_profit_inr": -2320365.04,
+      "top_return_reasons": {
+        "Size issue": 190,
+        "Product damaged": 161,
+        "Changed mind": 143
+      },
+      "shipping_method_performance": {
+        "Economy/Surface": {
+          "orders": 2782,
+          "avg_days_late": 0.7,
+          "sla_penalty_inr": 1000707.1
+        },
+        "Express": {
+          "orders": 3556,
+          "avg_days_late": 0.57,
+          "sla_penalty_inr": 1434679.09
+        },
+        "Next-Day": {
+          "orders": 2660,
+          "avg_days_late": 0.26,
+          "sla_penalty_inr": 248434.72
+        },
+        "Same-Day": {
+          "orders": 915,
+          "avg_days_late": 0.7,
+          "sla_penalty_inr": 522669.61
+        },
+        "Standard": {
+          "orders": 8211,
+          "avg_days_late": 0.98,
+          "sla_penalty_inr": 4333694.43
+        }
+      },
+      "worst_delivery_cities_by_loss_inr": {
+        "Mysuru": 8779944.82,
+        "Bengaluru": 7321547.49
+      },
+      "customer_sentiment_counts": {
+        "Positive": 3596,
+        "Neutral": 1888,
+        "Negative": 557
+      }
+    }
+  }
+}
