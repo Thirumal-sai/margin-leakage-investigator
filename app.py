@@ -1,129 +1,155 @@
-import os
 import json
-import time
-import numpy as np
 import pandas as pd
-from google import genai
-from google.genai import types
-from pydantic import BaseModel, Field
+import plotly.graph_objects as go
+import plotly.express as px
+import streamlit as st
 
-# 1. Load multi-table Indian e-commerce datasets
-items = pd.read_csv("order_items.csv")
-shipments = pd.read_csv("shipments.csv")
-returns = pd.read_csv("returns.csv")
-reviews = pd.read_csv("customer_reviews.csv")
+st.set_page_config(page_title="Commercial Margin-Leakage & AI RCA", layout="wide")
 
-# 2. Calculate delivery delay days
-shipments["actual_date"] = pd.to_datetime(shipments["actual_delivery_date"])
-shipments["expected_date"] = pd.to_datetime(shipments["expected_delivery_date"])
-shipments["days_late"] = (shipments["actual_date"] - shipments["expected_date"]).dt.days.clip(lower=0).fillna(0)
+# 1. Load pre-computed warehouse reports (loads in <0.05 seconds)
+@st.cache_data
+def load_reports():
+    with open("warehouse_rca_reports.json", "r") as f:
+        return json.load(f)
 
-# 3. Deduplicate returns & reviews to prevent row multiplication on joins
-returns_clean = returns.groupby(["order_id", "product_id"], as_index=False).agg(
-    return_reason=("return_reason", "first"),
-    refund_amount=("refund_amount", "sum")
+reports = load_reports()
+warehouses = list(reports.keys())
+
+# Header
+st.title("Commercial Margin-Leakage & AI Root-Cause Investigator")
+st.caption("End-to-End P&L Waterfall Audit & Gemini AI 5-Whys Diagnostics across 228,138 Indian E-Commerce Line Items")
+
+# Build Network-Wide Summary Table across all 7 hubs
+summary_rows = []
+for city, content in reports.items():
+    m = content["raw_metrics"]
+    summary_rows.append({
+        "Dispatch Hub": city,
+        "Line Items": m["total_items"],
+        "Base Profit (₹ L)": round(m["base_profit_inr"] / 1e5, 2),
+        "Return Refunds (₹ L)": round(m["return_refunds_inr"] / 1e5, 2),
+        "SLA Penalties (₹ L)": round(m["sla_penalties_inr"] / 1e5, 2),
+        "True Net Profit (₹ L)": round(m["true_net_profit_inr"] / 1e5, 2),
+        "Primary Bottleneck": content["primary_bottleneck"]
+    })
+
+network_df = pd.DataFrame(summary_rows).sort_values("True Net Profit (₹ L)", ascending=True)
+
+with st.expander("Network-Wide P&L Overview (All 7 Indian Dispatch Hubs — Total Net Loss: -₹255.09 L)", expanded=True):
+    st.dataframe(network_df, use_container_width=True, hide_index=True)
+
+st.divider()
+
+# Sidebar Warehouse Selector (Crash-Safe) + What-If Simulator
+st.sidebar.header("1. Select Dispatch Hub")
+default_idx = warehouses.index("Mumbai") if "Mumbai" in warehouses else 0
+selected_city = st.sidebar.selectbox("Warehouse City", warehouses, index=default_idx)
+
+st.sidebar.divider()
+st.sidebar.header("2. What-If Profit Recovery Simulator")
+sla_reduction = st.sidebar.slider("Reduce SLA Late Penalties by (%)", 0, 100, 30)
+return_reduction = st.sidebar.slider("Reduce Return Refunds by (%)", 0, 100, 20)
+
+data = reports[selected_city]
+metrics = data["raw_metrics"]
+
+# Calculate simulated recovery
+recovered_sla = metrics["sla_penalties_inr"] * (sla_reduction / 100.0)
+recovered_returns = metrics["return_refunds_inr"] * (return_reduction / 100.0)
+total_recovered = recovered_sla + recovered_returns
+simulated_net_profit = metrics["true_net_profit_inr"] + total_recovered
+
+# Top KPI Row for Selected Warehouse
+st.subheader(f"Hub Deep-Dive: {selected_city}")
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Line Items Dispatched", f"{metrics['total_items']:,}")
+c2.metric("Base Gross Profit", f"₹{metrics['base_profit_inr']/1e5:,.2f} L")
+c3.metric(
+    "Current True Net Profit",
+    f"₹{metrics['true_net_profit_inr']/1e5:,.2f} L",
+    delta=f"-₹{(metrics['return_refunds_inr']+metrics['sla_penalties_inr'])/1e5:,.2f} L Leakage",
+    delta_color="inverse"
 )
-reviews_clean = reviews.sort_values("rating").drop_duplicates(["order_id", "product_id"])
-
-# 4. Join relational tables into unified P&L dataset (228,138 line items)
-df = (
-    items.merge(
-        shipments[["order_id", "warehouse_city", "delivery_city", "shipping_method", "days_late"]],
-        on="order_id",
-        how="inner"
-    )
-    .merge(returns_clean, on=["order_id", "product_id"], how="left")
-    .merge(reviews_clean[["order_id", "product_id", "rating", "review_sentiment"]], on=["order_id", "product_id"], how="left")
+c4.metric(
+    "Simulated Net Profit",
+    f"₹{simulated_net_profit/1e5:,.2f} L",
+    delta=f"+₹{total_recovered/1e5:,.2f} L Recovered"
 )
 
-df["refund_amount"] = df["refund_amount"].fillna(0)
-df["return_reason"] = df["return_reason"].fillna("Not Returned")
+st.divider()
 
-# 5. Contractual SLA Late Penalty Model (10% for 1-3 days late; 20% for >3 days late)
-df["sla_penalty"] = np.where(
-    df["days_late"] == 0, 0,
-    np.where(df["days_late"] <= 3, 0.10 * df["item_revenue"], 0.20 * df["item_revenue"])
-)
+# Row 2: Gross-to-Net Margin Waterfall + AI 5-Whys Diagnostic Card
+col_left, col_right = st.columns([1.1, 1])
 
-# 6. True Net Contribution Profit
-df["true_net_profit"] = df["profit"] - df["refund_amount"] - df["sla_penalty"]
+with col_left:
+    st.subheader(f"{selected_city} — Gross-to-Net Profit Waterfall (INR)")
+    fig_waterfall = go.Figure(go.Waterfall(
+        orientation="v",
+        measure=["relative", "relative", "relative", "total"],
+        x=["Base Product Profit", "Return Refunds", "SLA Late Penalties", "True Net Profit"],
+        y=[
+            metrics["base_profit_inr"],
+            -metrics["return_refunds_inr"],
+            -metrics["sla_penalties_inr"],
+            metrics["true_net_profit_inr"]
+        ],
+        text=[
+            f"₹{metrics['base_profit_inr']/1e5:.1f}L",
+            f"-₹{metrics['return_refunds_inr']/1e5:.1f}L",
+            f"-₹{metrics['sla_penalties_inr']/1e5:.1f}L",
+            f"₹{metrics['true_net_profit_inr']/1e5:.1f}L"
+        ],
+        textposition="outside",
+        decreasing={"marker": {"color": "#EF553B"}},
+        increasing={"marker": {"color": "#00CC96"}},
+        totals={"marker": {"color": "#636EFA"}}
+    ))
+    fig_waterfall.update_layout(height=420, margin=dict(t=30, b=20))
+    st.plotly_chart(fig_waterfall, use_container_width=True)
 
-# 7. Pydantic Schema for Guardrailed Gemini 5-Whys Root Cause Synthesis
-class WarehouseRCAReport(BaseModel):
-    warehouse_city: str = Field(description="Name of the dispatch warehouse city")
-    headline_diagnosis: str = Field(description="1-sentence executive summary of why profit is leaking")
-    five_whys: list[str] = Field(description="Exactly 5 sequential 'Why' statements tracing the root cause")
-    primary_bottleneck: str = Field(description="Either 'Return Quality/Damage', 'Logistics SLA Delay', or 'Both'")
-    recommended_action: str = Field(description="Concrete operational fix for the warehouse manager")
-    estimated_quarterly_recovery_inr: float = Field(description="25% of the combined return refunds and SLA penalties")
+with col_right:
+    st.subheader("Gemini AI 5-Whys Root-Cause Diagnosis")
+    st.info(f"**Executive Diagnosis:** {data['headline_diagnosis']}")
+    st.markdown(f"**Primary Bottleneck:** `{data['primary_bottleneck']}`")
 
-def get_warehouse_evidence(city: str) -> dict:
-    sub = df[df["warehouse_city"] == city].copy()
-    returns_only = sub[sub["return_reason"] != "Not Returned"]
-    top_returns = returns_only["return_reason"].value_counts().head(3).to_dict()
+    for idx, step in enumerate(data["five_whys"], 1):
+        st.markdown(f"**{idx}.** {step}")
 
-    ship_breakdown = (
-        sub.groupby("shipping_method")
-        .agg(
-            orders=("order_item_id", "count"),
-            avg_days_late=("days_late", "mean"),
-            sla_penalty_inr=("sla_penalty", "sum")
-        )
-        .round(2)
-        .to_dict(orient="index")
+    st.success(f"**Recommended Action:** {data['recommended_action']}")
+
+st.divider()
+
+# Row 3: Shipping Method Penalties & Top Return Drivers
+col_b1, col_b2 = st.columns(2)
+
+with col_b1:
+    st.subheader("SLA Penalties by Shipping Method (INR)")
+    ship_df = pd.DataFrame.from_dict(metrics["shipping_method_performance"], orient="index").reset_index()
+    ship_df.columns = ["Shipping Method", "Orders", "Avg Days Late", "SLA Penalty (INR)"]
+    fig_ship = px.bar(
+        ship_df.sort_values("SLA Penalty (INR)", ascending=False),
+        x="Shipping Method",
+        y="SLA Penalty (INR)",
+        text_auto=".2s",
+        color="Avg Days Late",
+        color_continuous_scale="Reds"
     )
+    fig_ship.update_layout(height=340)
+    st.plotly_chart(fig_ship, use_container_width=True)
 
-    sub["total_leakage"] = sub["refund_amount"] + sub["sla_penalty"]
-    worst_lanes = (
-        sub.groupby("delivery_city")["total_leakage"]
-        .sum()
-        .sort_values(ascending=False)
-        .head(3)
-        .round(2)
-        .to_dict()
+with col_b2:
+    st.subheader("Worst Destination Cities by Total Loss (INR)")
+    lane_df = pd.DataFrame(
+        list(metrics["worst_delivery_cities_by_loss_inr"].items()),
+        columns=["Destination City", "Combined Leakage (INR)"]
     )
-
-    return {
-        "warehouse_city": city,
-        "total_items": int(len(sub)),
-        "base_profit_inr": round(float(sub["profit"].sum()), 2),
-        "return_refunds_inr": round(float(sub["refund_amount"].sum()), 2),
-        "sla_penalties_inr": round(float(sub["sla_penalty"].sum()), 2),
-        "true_net_profit_inr": round(float(sub["true_net_profit"].sum()), 2),
-        "top_return_reasons": top_returns,
-        "shipping_method_performance": ship_breakdown,
-        "worst_delivery_cities_by_loss_inr": worst_lanes,
-        "customer_sentiment_counts": sub["review_sentiment"].value_counts().to_dict()
-    }
-
-if __name__ == "__main__":
-    client = genai.Client(
-        api_key=os.environ["GEMINI_API_KEY"],
-        http_options=types.HttpOptions(timeout=20000)
+    fig_lane = px.bar(
+        lane_df,
+        x="Combined Leakage (INR)",
+        y="Destination City",
+        orientation="h",
+        text_auto=".2s",
+        color_discrete_sequence=["#EF553B"]
     )
-    all_reports = {}
-    for city in df["warehouse_city"].unique():
-        evidence = get_warehouse_evidence(city)
-        prompt = f"""
-        You are a Senior Operations & Financial Root-Cause Analyst.
-        Analyze the verified warehouse performance metrics below and produce a structured 5-Whys Root Cause Report.
-        Use ONLY the exact numbers provided in the evidence—do not invent figures.
-
-        EVIDENCE:
-        {json.dumps(evidence, indent=2)}
-        """
-        response = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=WarehouseRCAReport,
-            ),
-        )
-        report_data = json.loads(response.text)
-        report_data["raw_metrics"] = evidence
-        all_reports[city] = report_data
-        time.sleep(2)
-
-    with open("warehouse_rca_reports.json", "w") as f:
-        json.dump(all_reports, f, indent=2)
+    fig_lane.update_layout(height=340, yaxis={"categoryorder": "total ascending"})
+    st.plotly_chart(fig_lane, use_container_width=True)
