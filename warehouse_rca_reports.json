@@ -2,13 +2,12 @@
   "Chennai": {
     "warehouse_city": "Chennai",
     "headline_diagnosis": "The Chennai warehouse is operating at a net loss of -2,674,232.94 INR driven by massive SLA penalties from delayed Standard shipping and high return refunds.",
-    "five_whys": [
-      "Why is the Chennai warehouse showing a true net profit of -2,674,232.94 INR despite a base profit of 22,686,333.99 INR?",
-      "Why are return refunds (12,599,769.10 INR) and SLA penalties (12,760,797.82 INR) nearly equaling the base profit?",
-      "Why are SLA penalties so high across the shipping methods?",
-      "Why does the Standard shipping method accumulate the highest SLA penalties at 7,368,799.79 INR?",
-      "Why does Standard shipping have the highest penalties?",
-      "Why are return refunds so substantial alongside delivery delays?"
+   "five_whys": [
+      "1. Why is Chennai operating at a net loss of -₹26.74 L despite ₹226.86 L in base profit? Because ₹126.00 L in return refunds and ₹127.61 L in SLA penalties erase 111.8% of gross profit.",
+      "2. Why are SLA penalties reaching ₹127.61 L? Because Standard shipping accounts for ₹73.69 L (57.7% of all SLA penalties) due to recurring post-dispatch transit delays.",
+      "3. Why is Standard shipping experiencing disproportionate delays? Because high-volume interstate lanes lack buffer transit SLAs compared to Next-Day air routes.",
+      "4. Why are return refunds equally high at ₹126.00 L? Because product damage and sizing mismatches trigger full-value refunds without pre-dispatch quality gates.",
+      "5. Root Cause: Unaudited outbound packaging standards combined with over-reliance on unbuffered Standard surface carriers on long-haul lanes."
     ],
     "primary_bottleneck": "Both",
     "recommended_action": "Audit the packing process to reduce product damages and renegotiate logistics vendor dispatch timelines for Standard shipping routes to Coimbatore and Chennai.",
